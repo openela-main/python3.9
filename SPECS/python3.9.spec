@@ -17,7 +17,7 @@ URL: https://www.python.org/
 #global prerel ...
 %global upstream_version %{general_version}%{?prerel}
 Version: %{general_version}%{?prerel:~%{prerel}}
-Release: 7%{?dist}.6
+Release: 16%{?dist}
 License: Python
 
 
@@ -545,6 +545,28 @@ Patch496: 00496-cve-2026-19445.patch
 # gh-156793: Validate SSLContext.wrap_bio() parameters like wrap_socket()
 # https://github.com/python/cpython/commit/1697ea386c707142555d98a1263176bbbc014a96.patch
 Patch497: 00497-cve-2026-19553.patch
+
+# 00498 #
+# CVE-2026-114583
+#
+# gh-160097: Reject links replacing the destination in tarfile.tar_filter
+#
+# https://github.com/python/cpython/commit/e7e0b3523ad6ba8472873dda594cf4021a16f8b5
+Patch498: 00498-cve-2026-114583.patch
+
+# 00502 #
+# CVE-2026-103995
+#
+# gh-150751: validate http.client Content-Length and chunk-size (GH-150752)
+# gh-150751: Ignore optional whitespace around Content-Length in http.client (GH-159156)
+Patch502: 00502-cve-2026-103995.patch
+
+# 00503 #
+# CVE-2026-115557
+#
+# gh-160040: Distrust compromised eMudhra intermediate CA keys
+# https://github.com/python/cpython/commit/7dd8b4736a1419750b94a388e6d158be15836fe6
+Patch503: 00503-cve-2026-115557.patch
 
 # (New patches go here ^^^)
 #
@@ -1957,29 +1979,41 @@ CheckPython optimized
 # ======================================================
 
 %changelog
-* Wed Oct 14 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 3.9.25-7.6
+* Thu Nov 05 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 3.9.25-16
+- CVE-2026-115557 python3.9: Distrust compromised eMudhra intermediate certificates in Python ssl module
+Resolves: RHEL-301708
+
+* Thu Nov 05 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 3.9.25-15
+- CVE-2026-103995 python3.9: python: Misinterpretation of HTTP responses via invalid chunk parsing
+Resolves: RHEL-293687
+
+* Fri Oct 23 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 3.9.25-14
+- CVE-2026-114583 python3.9: python: Arbitrary file write via tarfile extraction filter bypass
+Resolves: RHEL-290530
+
+* Tue Oct 27 2026 Tomáš Hrnčiar <thrnciar@redhat.com> - 3.9.25-13
 - CVE-2026-19553 python3.9: python: Certificate verification bypass via missing server_hostname validation in SSLContext.wrap_bio()
-Resolves: RHEL-274143
+Resolves: RHEL-274147
 
-* Mon Oct 12 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 3.9.25-7.5
+* Tue Oct 27 2026 Tomáš Hrnčiar <thrnciar@redhat.com> - 3.9.25-12
 - CVE-2026-19445 python3.9: Use-after-free of a server-side SSLContext when sni_callback switches contexts
-Resolves: RHEL-276263
+Resolves: RHEL-276304
 
-* Wed Sep 30 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 3.9.25-7.4
+* Tue Oct 27 2026 Tomáš Hrnčiar <thrnciar@redhat.com> - 3.9.25-11
 - CVE-2026-12345 python3.9: python: Arbitrary file deletion via race condition during temporary directory cleanup
-Resolves: RHEL-272937
+Resolves: RHEL-272938
 
-* Thu Aug 06 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 3.9.25-7.3
+* Thu Aug 13 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 3.9.25-10
 - Security fix for CVE-2026-11940
-Resolves: RHEL-227228
+Resolves: RHEL-227223
 
-* Mon Jul 13 2026 Lukáš Zachar <lzachar@redhat.com> - 3.9.25-7.2
+* Mon Jul 13 2026 Lukáš Zachar <lzachar@redhat.com> - 3.9.25-9
 - Security fix for CVE-2026-15308
-Resolves: RHEL-193786
+Resolves: RHEL-193783
 
-* Thu Jul 02 2026 Miro Hrončok <mhroncok@redhat.com> - 3.9.25-7.1
+* Thu Jul 02 2026 Miro Hrončok <mhroncok@redhat.com> - 3.9.25-8
 - Fix ssl.SSLError: [ASN1: NOT_ENOUGH_DATA] not enough data with OpenSSL 3.5.7+
-Resolves: RHEL-194207
+Resolves: RHEL-191730
 
 * Fri Apr 17 2026 Charalampos Stratakis <cstratak@redhat.com> - 3.9.25-7
 - Security fixes for CVE-2026-4786 and CVE-2026-6100
