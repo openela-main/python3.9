@@ -17,7 +17,7 @@ URL: https://www.python.org/
 #global prerel ...
 %global upstream_version %{general_version}%{?prerel}
 Version: %{general_version}%{?prerel:~%{prerel}}
-Release: 16%{?dist}
+Release: 17%{?dist}
 License: Python
 
 
@@ -553,6 +553,13 @@ Patch497: 00497-cve-2026-19553.patch
 #
 # https://github.com/python/cpython/commit/e7e0b3523ad6ba8472873dda594cf4021a16f8b5
 Patch498: 00498-cve-2026-114583.patch
+
+# 00501 #
+# CVE-2026-116566
+#
+# gh-160898: Reject null bytes in socket.getaddrinfo() host and port
+# https://github.com/python/cpython/commit/131a3a66c5f400b588f9fd2732a5ed4e89623ee3
+Patch501: 00501-cve-2026-116566.patch
 
 # 00502 #
 # CVE-2026-103995
@@ -1979,6 +1986,10 @@ CheckPython optimized
 # ======================================================
 
 %changelog
+* Thu Nov 12 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 3.9.25-17
+- CVE-2026-116566 python3.9: python: Security bypass via null byte truncation in socket.getaddrinfo()
+Resolves: RHEL-296249
+
 * Thu Nov 05 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 3.9.25-16
 - CVE-2026-115557 python3.9: Distrust compromised eMudhra intermediate certificates in Python ssl module
 Resolves: RHEL-301708
