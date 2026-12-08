@@ -17,7 +17,7 @@ URL: https://www.python.org/
 #global prerel ...
 %global upstream_version %{general_version}%{?prerel}
 Version: %{general_version}%{?prerel:~%{prerel}}
-Release: 17%{?dist}
+Release: 17%{?dist}.1
 License: Python
 
 
@@ -574,6 +574,13 @@ Patch502: 00502-cve-2026-103995.patch
 # gh-160040: Distrust compromised eMudhra intermediate CA keys
 # https://github.com/python/cpython/commit/7dd8b4736a1419750b94a388e6d158be15836fe6
 Patch503: 00503-cve-2026-115557.patch
+
+# 00505 #
+# CVE-2026-82049
+#
+# gh-157190: Fix tarfile data/tar filter bypass via hard link to a symlink
+# https://github.com/python/cpython/commit/197663d63afed27f66e10e23c194e8a634e60913
+Patch505: 00505-cve-2026-82049.patch
 
 # (New patches go here ^^^)
 #
@@ -1986,6 +1993,10 @@ CheckPython optimized
 # ======================================================
 
 %changelog
+* Thu Nov 26 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 3.9.25-17.1
+- CVE-2026-82049 python3.9: Python tarfile module: File modification and content disclosure via crafted archives
+Resolves: RHEL-317169
+
 * Thu Nov 12 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 3.9.25-17
 - CVE-2026-116566 python3.9: python: Security bypass via null byte truncation in socket.getaddrinfo()
 Resolves: RHEL-296249
